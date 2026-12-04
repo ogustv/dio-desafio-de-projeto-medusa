@@ -104,14 +104,14 @@ O módulo smbnt realiza a autenticação contra o serviço Samba/SMB utilizando 
 
 
 
-### 4. Resultados e Evidências 
-
+## 4. Resultados e Evidências
 Durante os testes em laboratório, o Medusa identificou credenciais válidas devido ao uso de senhas fracas e padrão de fábrica:
 
-Serviço Testado	Usuário Encontrado	Senha Identificada	Status da Validação
-FTP	msfadmin	msfadmin	Acesso validado via cliente
-DVWA	admin	password	Login realizado com sucesso no painel web
-SMB	msfadmin / user	msfadmin / 123456	Autenticação confirmada no serviço Samba
+| Serviço Testado | Usuário Encontrado | Senha Identificada | Status da Validação |
+| :--- | :--- | :--- | :--- |
+| **FTP** | `msfadmin` | `msfadmin` | Acesso validado via cliente |
+| **DVWA** | `admin` | `password` | Login realizado com sucesso no painel web |
+| **SMB** | `msfadmin` / `user` | `msfadmin` / `123456` | Autenticação confirmada no serviço Samba |
 
 
 
