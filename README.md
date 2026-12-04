@@ -27,9 +27,8 @@ O ambiente foi configurado utilizando o **Oracle VirtualBox** com duas máquinas
 | Máquina Virtual | Sistema Operacional | Papel no Laboratório | Endereço IP (Exemplo) |
 | :--- | :--- | :--- | :--- |
 | **Atacante** | Kali Linux (64-bit) | Execução de reconhecimento, enumeração e ataques com Medusa[cite: 1, 2, 3] | `192.168.56.101` |
-| **Alvo (Vítima)** | Metasploitable 2 | Hospedagem de serviços intencionalmente vulneráveis (FTP, SMB, DVWA)[cite: 2, 3] | `192.168.56.102` |
+| **Alvo (Vítima)** | Metasploitable 2 | Hospedagem de serviços intencionalmente vulneráveis (FTP, SMB, DVWA)[cite: 2, 3] | `192.168.56.101` |
 
-*(Observação: Ajuste os endereços IP acima caso as suas VMs tenham recebido numeração diferente no VirtualBox).*
 
 ---
 
