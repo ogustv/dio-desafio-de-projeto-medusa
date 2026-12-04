@@ -22,12 +22,12 @@ Projeto prático desenvolvido para o desafio de Segurança da Informação (DIO)
 
 ## 1. Arquitetura do Ambiente de Laboratório
 
-O ambiente foi configurado utilizando o **Oracle VirtualBox** com duas máquinas virtuais conectadas em rede interna isolada (**Host-Only Adapter**), garantindo que nenhum tráfego de ataque atingisse redes externas[cite: 2, 3]:
+O ambiente foi configurado utilizando o **Oracle VirtualBox** com duas máquinas virtuais conectadas em rede interna isolada (**Host-Only Adapter**), garantindo que nenhum tráfego de ataque atingisse redes externas:
 
-| Máquina Virtual | Sistema Operacional | Papel no Laboratório | Endereço IP (Exemplo) |
+| Máquina Virtual | Sistema Operacional | Papel no Laboratório | Endereço IP |
 | :--- | :--- | :--- | :--- |
-| **Atacante** | Kali Linux (64-bit) | Execução de reconhecimento, enumeração e ataques com Medusa[cite: 1, 2, 3] | `192.168.56.101` |
-| **Alvo (Vítima)** | Metasploitable 2 | Hospedagem de serviços intencionalmente vulneráveis (FTP, SMB, DVWA)[cite: 2, 3] | `192.168.56.101` |
+| **Atacante** | Kali Linux (64-bit) | Execução de reconhecimento, enumeração e ataques com Medusa | `192.168.56.101` |
+| **Alvo (Vítima)** | Metasploitable 2 | Hospedagem de serviços intencionalmente vulneráveis (FTP, SMB, DVWA) | `192.168.56.101` |
 
 
 ---
@@ -36,11 +36,11 @@ O ambiente foi configurado utilizando o **Oracle VirtualBox** com duas máquinas
 
 ### Ferramentas
 * **Nmap:** Descoberta de portas abertas e identificação de versões dos serviços ativos no alvo.
-* **Enum4linux:** Enumeração de contas de usuários e compartilhamentos no serviço SMB[cite: 1, 3].
+* **Enum4linux:** Enumeração de contas de usuários e compartilhamentos no serviço SMB.
 * **Medusa:** Ferramenta modular e paralela de quebra de autenticação utilizada para testes de força bruta e *password spraying*.
 
 ### Estrutura do Repositório e Wordlists
-Os arquivos de dicionário (`wordlists`) criados e utilizados durante os testes estão disponíveis neste repositório[cite: 1, 4, 5, 6, 7, 8, 9, 10]:
+Os arquivos de dicionário (`wordlists`) criados e utilizados durante os testes estão disponíveis neste repositório:
 
 * `users.txt` — Lista básica de usuários comuns para testes iniciais (`user`, `msfadmin`, `admin`, `root`).
 * `pass.txt` — Lista de senhas fracas e padrão (`123456`, `password`, `qwerty`, `msfadmin`).
