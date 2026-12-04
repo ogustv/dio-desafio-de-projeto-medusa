@@ -62,7 +62,7 @@ nmap -sV 192.168.56.101
 O protocolo FTP transmite credenciais em texto claro e, por padrão no Metasploitable 2, não possui bloqueio após tentativas falhas. Utilizou-se o módulo `ftp` do Medusa cruzando as listas `users.txt` e `pass.txt`:
 
 ```bash
-medusa -h 192.168.56.102 -U users.txt -P pass.txt -M ftp
+medusa -h 192.168.56.101 -U users.txt -P pass.txt -M ftp
 ```
 
 Parâmetros utilizados:
