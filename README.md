@@ -58,59 +58,13 @@ Antes dos ataques, foi realizado um escaneamento no alvo para confirmar a dispon
 ```bash
 nmap -sV 192.168.56.102
 
-Cenário 1: Força Bruta no Serviço FTP
-O protocolo FTP transmite credenciais em texto claro e, por padrão no Metasploitable 2, não possui bloqueio após tentativas falhas. Utilizou-se o módulo ftp do Medusa cruzando as listas users.txt e pass.txt:
-
-medusa -h 192.168.56.102 -U users.txt -P pass.txt -M ftp
-
-Parâmetros utilizados:
-
--h: IP do host alvo.
-
--U: Arquivo contendo a lista de usuários (users.txt)
-
--P: Arquivo contendo a lista de senhas (pass.txt)
-
--M: Módulo do serviço alvo (ftp).
-
-Cenário 2: Automação de Tentativas em Formulário Web (DVWA)
-Para testar aplicações web, utilizou-se o módulo web-form do Medusa direcionado à página de login do DVWA (Damn Vulnerable Web Application) com nível de segurança configurado em Low:
+Markdown### Cenário 1: Força Bruta no Serviço FTP
+O protocolo FTP transmite credenciais em texto claro e, por padrão no Metasploitable 2, não possui bloqueio após tentativas falhas. Utilizou-se o módulo `ftp` do Medusa cruzando as listas `users.txt` e `pass.txt`:
 
 medusa -h 192.168.56.102 -U users.txt -P pass.txt -M web-form -m FORM:"dvwa/login.php" -m DENY-SIGNAL:"Login failed" -m FORM-DATA:"post?username=&password=&Login=Login"
 
-Validação: O Medusa identifica o sucesso da autenticação quando a resposta HTTP deixa de retornar a mensagem de erro definida em DENY-SIGNAL.
-
-Cenário 3: Enumeração de Usuários e Password Spraying em SMB
-Diferente da força bruta tradicional (que testa muitas senhas para um único usuário e costuma bloquear contas), o Password Spraying testa poucas senhas muito comuns contra uma lista ampla de usuários válidos.
-
-* Enumeração de usuários via SMB:
-
 enum4linux -U 192.168.56.102 > enum4_output.txt
-A partir da saída gerada (enum4_output.txt), foram extraídos os nomes de usuários do sistema (smb_users.txt e smb-users.txt).
-
-* Execução do Password Spraying com Medusa:
 
 medusa -h 192.168.56.102 -U smb-users.txt -P senhas_spray.txt -M smbnt
 
-O módulo smbnt realiza a autenticação contra o serviço Samba/SMB utilizando as senhas da wordlist senhas_spray.txt.
-
-## 4. Resultados e Evidências
-Durante os testes em laboratório, o Medusa identificou credenciais válidas devido ao uso de senhas fracas e padrão de fábrica:
-
-Serviço Testado  Usuário Encontrado  Senha Identificada  Status da Validação
-FTP              msfadmin            msfadmin            Acesso validado via cliente
-DVWA             admin               password            Login realizado com sucesso no painel web
-SMB              msfadmin / user     msfadmin / 123456   Autenticação confirmada no serviço Samba
-
-## 5. Recomendações de Mitigação e Defesa
-Para proteger ambientes reais contra os ataques simulados neste projeto, recomendam-se as seguintes contramedidas:   Política de Senhas Fortes: Exigir senhas complexas (mínimo de 12 caracteres, combinando letras maiúsculas, minúsculas, números e símbolos) e proibir o uso de senhas padrão ou previsíveis (123456, password, nomes de usuário).   
-
-Adicionar um segundo fator de autenticação em serviços web e acessos remotos, impedindo o acesso mesmo que a senha seja comprometida.
-
-Desativação de Protocolos Inseguros e Restrição de Enumeração:Substituir FTP por SFTP ou FTPS (com tráfego criptografado).
-
-Monitoramento e Alertas (SIEM): Configurar logs de auditoria para detectar picos de falhas de autenticação vindos de um mesmo IP (força bruta) ou distribuídos entre várias contas (password spraying)
-
-## 6. Conclusão e Aprendizados
-A realização deste desafio permitiu compreender na prática como atacantes exploram falhas de configuração básica, serviços legados e senhas fracas através da automação com ferramentas como o Medusa. Além da execução ofensiva em ambiente controlado, o projeto reforçou a importância da enumeração prévia para aumentar a precisão dos testes e demonstrou como medidas simples como bloqueio de tentativas, restrição de enumeração SMB e políticas de senha — mitigam eficazmente esse vetor de ataque.
 
